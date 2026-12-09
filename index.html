@@ -1108,14 +1108,16 @@
     .wrap{padding:0 20px;}
     header{padding:16px 20px;}
     header.scrolled{padding:13px 20px;}
-    .hero-pin-stage{height:155vh;}
-    .hero{padding:76px 20px 20px;}
-    .hero-composition{flex-direction:column;justify-content:flex-end;align-items:center;}
-    .hero-mega-title{font-size:clamp(46px, 14.5vw, 110px);letter-spacing:1.2px;margin-top:auto;margin-bottom:clamp(275px, 38dvh, 360px);}
-    .hero-portrait-wrap{bottom:clamp(168px, 24dvh, 210px);}
-    .hero-portrait-card{width:min(240px, 56vw);height:min(300px, 36dvh);}
-    .hero-left-meta{left:0;bottom:18px;max-width:calc(100% - 104px);gap:6px;}
-    .hero-right-scroll{right:0;bottom:22px;}
+    .hero-pin-stage{height:124vh;}
+    .hero{padding:80px 20px 24px;align-items:flex-start;}
+    .hero-composition{flex-direction:column;justify-content:flex-start;align-items:center;height:auto;gap:6px;padding-top:10px;}
+    .hero-portrait-wrap{order:1;position:relative;left:auto;bottom:auto;margin:0 auto;}
+    .hero-portrait-card{width:min(300px, 76vw);height:min(300px, 39dvh);}
+    .hero-photo{object-fit:contain;object-position:top center;}
+    .hero-mega-title{order:2;font-size:clamp(46px, 14.5vw, 96px);letter-spacing:1.2px;margin:-10px 0 0 0;z-index:3;}
+    .hero-left-meta{order:3;position:relative;left:auto;bottom:auto;width:100%;max-width:100%;align-items:center;text-align:center;margin-top:8px;gap:6px;}
+    .hero-eyebrow{justify-content:center;}
+    .hero-mini-actions{justify-content:center;}
     .about-grid,.contact-grid,.project{grid-template-columns:1fr;gap:32px;}
     .exp-summary-strip{grid-template-columns:1fr;}
     .cap-trigger{padding:20px 12px 20px 14px;grid-template-columns:40px 1fr 34px;}
@@ -1134,19 +1136,17 @@
     header.scrolled{padding:12px 16px;}
     .logo{font-size:17px;gap:8px;letter-spacing:1.1px;}
     .logo-mark{width:34px;height:22px;}
-    .hero-pin-stage{height:145vh;}
-    .hero{padding:68px 16px 16px;}
-    .hero-mega-title{font-size:clamp(42px, 14vw, 84px);letter-spacing:1px;margin-bottom:clamp(260px, 37dvh, 340px);}
-    .hero-portrait-wrap{bottom:clamp(158px, 23dvh, 195px);}
-    .hero-portrait-card{width:min(210px, 54vw);height:min(270px, 36dvh);}
-    .hero-left-meta{bottom:14px;max-width:calc(100% - 88px);gap:5px;}
+    .hero-pin-stage{height:118vh;}
+    .hero{padding:68px 16px 18px;}
+    .hero-composition{gap:4px;padding-top:6px;}
+    .hero-portrait-card{width:min(270px, 74vw);height:min(270px, 37dvh);}
+    .hero-mega-title{font-size:clamp(42px, 14vw, 76px);letter-spacing:1px;margin-top:-12px;}
+    .hero-left-meta{margin-top:6px;gap:5px;}
     .hero-eyebrow{font-size:9.5px;letter-spacing:2px;gap:7px;}
-    .hero-role-main{font-size:clamp(19px, 5.4vw, 26px);line-height:1.02;}
-    .hero-role-note{font-size:9.5px;letter-spacing:0.8px;line-height:1.35;}
-    .hero-mini-actions{margin-top:2px;gap:10px;}
+    .hero-role-main{font-size:clamp(21px, 6vw, 28px);line-height:1.02;}
+    .hero-role-note{font-size:10px;letter-spacing:0.8px;line-height:1.35;}
+    .hero-mini-actions{margin-top:2px;gap:12px;}
     .hero-link-clean{font-size:10.5px;}
-    .hero-right-scroll{bottom:18px;gap:6px;font-size:9.5px;letter-spacing:1.5px;}
-    .hero-right-scroll .arrow-circle{width:24px;height:24px;font-size:11px;}
     .marquee-track{gap:16px;}
     .marquee-item{padding:6px 12px;font-size:12.5px;gap:8px;}
     .marquee-item svg{width:17px;height:17px;}
@@ -1780,17 +1780,31 @@
       // 0.0 -> 0.55: Portrait & role rise and reveal cleanly over PORTFOLIO
       const reveal = Math.min(t / 0.55, 1);
       const eased = 1 - Math.pow(1 - reveal, 3);
-
-      const yOffset = (1 - eased) * (window.innerWidth <= 860 ? 28 : 105);
       const scale = 0.92 + eased * 0.08;
-      portraitWrap.style.opacity = String(eased);
-      portraitWrap.style.transform = `translateX(-50%) translateY(${yOffset}px) scale(${scale})`;
 
-      leftMeta.style.opacity = String(eased);
-      leftMeta.style.transform = `translateX(${(1 - eased) * (window.innerWidth <= 860 ? -18 : -28)}px)`;
+      if(window.innerWidth <= 860){
+        const shift = Math.round(portraitWrap.offsetHeight * 0.72);
+        const titleShift = (1 - eased) * -shift;
+        const yOffset = (1 - eased) * 20;
 
-      // Subtle depth pull on PORTFOLIO wordmark as portrait rises
-      titleEl.style.transform = `scale(${1 - eased * 0.03})`;
+        portraitWrap.style.opacity = String(eased);
+        portraitWrap.style.transform = `translateY(${yOffset}px) scale(${scale})`;
+
+        leftMeta.style.opacity = String(eased);
+        leftMeta.style.transform = `translateY(${(1 - eased) * 18}px)`;
+
+        titleEl.style.transform = `translateY(${titleShift}px) scale(${1 - eased * 0.03})`;
+      } else {
+        const yOffset = (1 - eased) * 105;
+        portraitWrap.style.opacity = String(eased);
+        portraitWrap.style.transform = `translateX(-50%) translateY(${yOffset}px) scale(${scale})`;
+
+        leftMeta.style.opacity = String(eased);
+        leftMeta.style.transform = `translateX(${(1 - eased) * -28}px)`;
+
+        // Subtle depth pull on PORTFOLIO wordmark as portrait rises
+        titleEl.style.transform = `scale(${1 - eased * 0.03})`;
+      }
     }
 
     window.addEventListener('scroll', updateHero, { passive: true });
