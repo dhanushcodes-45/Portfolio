@@ -1109,15 +1109,17 @@
     header{padding:16px 20px;}
     header.scrolled{padding:13px 20px;}
     .hero-pin-stage{height:124vh;}
-    .hero{padding:80px 20px 24px;align-items:flex-start;}
-    .hero-composition{flex-direction:column;justify-content:flex-start;align-items:center;height:auto;gap:6px;padding-top:10px;}
+    .hero{padding:76px 20px 24px;align-items:stretch;}
+    .hero-composition{flex-direction:column;justify-content:space-evenly;align-items:center;height:100%;gap:10px;padding:4px 0 8px;}
     .hero-portrait-wrap{order:1;position:relative;left:auto;bottom:auto;margin:0 auto;}
-    .hero-portrait-card{width:min(300px, 76vw);height:min(300px, 39dvh);}
+    .hero-portrait-card{width:min(320px, 78vw);height:min(320px, 41dvh);}
     .hero-photo{object-fit:contain;object-position:top center;}
-    .hero-mega-title{order:2;font-size:clamp(46px, 14.5vw, 96px);letter-spacing:1.2px;margin:-10px 0 0 0;z-index:3;}
-    .hero-left-meta{order:3;position:relative;left:auto;bottom:auto;width:100%;max-width:100%;align-items:center;text-align:center;margin-top:8px;gap:6px;}
+    .hero-mega-title{order:2;font-size:clamp(46px, 14.5vw, 96px);letter-spacing:1.2px;margin:0;z-index:3;}
+    .hero-left-meta{order:3;position:relative;left:auto;bottom:auto;width:100%;max-width:100%;align-items:center;text-align:center;margin-top:0;gap:8px;}
     .hero-eyebrow{justify-content:center;}
-    .hero-mini-actions{justify-content:center;}
+    .hero-mini-actions{justify-content:center;margin-top:8px;gap:18px;}
+    .hero-link-clean{font-size:13.5px;letter-spacing:1.5px;padding:6px 2px;}
+    .hero-action-sep{font-size:13px;}
     .about-grid,.contact-grid,.project{grid-template-columns:1fr;gap:32px;}
     .exp-summary-strip{grid-template-columns:1fr;}
     .cap-trigger{padding:20px 12px 20px 14px;grid-template-columns:40px 1fr 34px;}
@@ -1137,16 +1139,16 @@
     .logo{font-size:17px;gap:8px;letter-spacing:1.1px;}
     .logo-mark{width:34px;height:22px;}
     .hero-pin-stage{height:118vh;}
-    .hero{padding:68px 16px 18px;}
-    .hero-composition{gap:4px;padding-top:6px;}
-    .hero-portrait-card{width:min(270px, 74vw);height:min(270px, 37dvh);}
-    .hero-mega-title{font-size:clamp(42px, 14vw, 76px);letter-spacing:1px;margin-top:-12px;}
-    .hero-left-meta{margin-top:6px;gap:5px;}
-    .hero-eyebrow{font-size:9.5px;letter-spacing:2px;gap:7px;}
-    .hero-role-main{font-size:clamp(21px, 6vw, 28px);line-height:1.02;}
-    .hero-role-note{font-size:10px;letter-spacing:0.8px;line-height:1.35;}
-    .hero-mini-actions{margin-top:2px;gap:12px;}
-    .hero-link-clean{font-size:10.5px;}
+    .hero{padding:68px 16px 20px;}
+    .hero-composition{gap:8px;padding:2px 0 6px;}
+    .hero-portrait-card{width:min(295px, 78vw);height:min(295px, 39dvh);}
+    .hero-mega-title{font-size:clamp(42px, 14vw, 76px);letter-spacing:1px;margin:0;}
+    .hero-left-meta{margin-top:0;gap:7px;}
+    .hero-eyebrow{font-size:10px;letter-spacing:2px;gap:7px;}
+    .hero-role-main{font-size:clamp(22px, 6.2vw, 29px);line-height:1.04;}
+    .hero-role-note{font-size:10.5px;letter-spacing:0.8px;line-height:1.4;}
+    .hero-mini-actions{margin-top:8px;gap:20px;}
+    .hero-link-clean{font-size:13.5px;letter-spacing:1.5px;padding:6px 2px;}
     .marquee-track{gap:16px;}
     .marquee-item{padding:6px 12px;font-size:12.5px;gap:8px;}
     .marquee-item svg{width:17px;height:17px;}
@@ -1769,6 +1771,9 @@
   // ---------- 2. VIDEO-STYLE HERO: SCROLL TO REVEAL IMAGE OVER PORTFOLIO ----------
   (function initScrollRevealHero(){
     const stage = document.getElementById('home');
+    const heroEl = stage.querySelector('.hero');
+    const compEl = heroEl.querySelector('.hero-composition');
+    const headerEl = document.getElementById('siteHeader');
     const portraitWrap = document.getElementById('heroPortraitWrap');
     const leftMeta = document.getElementById('heroLeftMeta');
     const titleEl = document.getElementById('heroTitle');
@@ -1783,8 +1788,11 @@
       const scale = 0.92 + eased * 0.08;
 
       if(window.innerWidth <= 860){
-        const shift = Math.round(portraitWrap.offsetHeight * 0.72);
-        const titleShift = (1 - eased) * -shift;
+        const headerH = headerEl ? headerEl.offsetHeight : 56;
+        const naturalCenterY = compEl.offsetTop + titleEl.offsetTop + titleEl.offsetHeight / 2;
+        const targetCenterY = headerH + (heroEl.clientHeight - headerH) / 2;
+        const centerShift = Math.round(targetCenterY - naturalCenterY);
+        const titleShift = (1 - eased) * centerShift;
         const yOffset = (1 - eased) * 20;
 
         portraitWrap.style.opacity = String(eased);
@@ -1809,6 +1817,9 @@
 
     window.addEventListener('scroll', updateHero, { passive: true });
     window.addEventListener('resize', updateHero);
+    if(document.fonts && document.fonts.ready){
+      document.fonts.ready.then(updateHero);
+    }
     updateHero();
   })();
 
